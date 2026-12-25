@@ -85,7 +85,11 @@ def detect(packets):
 
 def main():
     filename = sys.argv[1] if len(sys.argv) > 1 else "sample_packets.csv"
-    packets, skipped = read_packets(filename)
+    try:
+        packets, skipped = read_packets(filename)
+    except FileNotFoundError:
+        print("Error: file not found:", filename, file=sys.stderr)
+        sys.exit(1)
     alerts = detect(packets)
 
     print("Packets read:", len(packets))
