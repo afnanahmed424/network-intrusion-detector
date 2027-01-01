@@ -36,6 +36,11 @@ class TestDetector(unittest.TestCase):
         kinds = [kind for kind, _, _ in detect(packets)]
         self.assertIn("SYN flood", kinds)
 
+    def test_lowercase_syn_flags_are_counted(self):
+        packets = [packet(flags="syn") for _ in range(16)]
+        kinds = [kind for kind, _, _ in detect(packets)]
+        self.assertIn("SYN flood", kinds)
+
     def test_arp_spoofing_is_detected(self):
         packets = [
             packet(src_mac="aa:bb:cc:dd:ee:01"),

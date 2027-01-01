@@ -59,7 +59,7 @@ def detect(packets):
     for p in packets:
         if p["dst_port"]:
             ports_by_src[p["src_ip"]].add(p["dst_port"])
-        if p["flags"] == "SYN":
+        if p["flags"].upper() == "SYN":
             syn_by_src[p["src_ip"]] += 1
         if p["src_mac"]:
             macs_by_ip[p["src_ip"]].add(p["src_mac"])
